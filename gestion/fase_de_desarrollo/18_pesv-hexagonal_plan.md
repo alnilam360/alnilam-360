@@ -39,3 +39,8 @@ Esquema `pesv` (idempotente, `IF NOT EXISTS`):
 - Vencimiento hoy / ayer / en 30 días → estados vigente/vencido/por vencer.
 - Acta cerrada: update rechazado.
 - Unit specs de domain (puro) + facade con repo mock.
+
+## Deuda conocida
+- `OR is_admin()` en RLS: cualquier rol ADMIN/ADMINISTRADOR ve y escribe PESV de todas las empresas (mismo patrón que `cargos`; hoy 1 empresa). Decisión 2026-12-17: se mantiene.
+- Cambiar `sede_id` de un acta con asistentes no revalida/propaga a los asistentes.
+- Sin restricción por sede en RLS.

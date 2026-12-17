@@ -12,9 +12,9 @@
 - [x] infrastructure/ + application/ (cliente-web)
 - [x] pages/ UI + ruta + menú (cliente-web); build/lint pesv/8 specs OK
 - [x] Verificador: aprobado con observaciones
-- [ ] Migración 03 endurece M1 (mover asistente a acta cerrada) y M2 (sede/trabajador/acta de otra empresa) — OK explícito antes de aplicar
-- [ ] Decisión M3: `OR is_admin()` da alcance global a cualquier ADMIN (patrón de `cargos`); documentado, pendiente decidir
+- [x] Migración 03 (M1, M2) aplicada 2026-12-17 + 04 corrige bug de 03 (NEW.trabajador_id en vehiculo/acta); 6 vectores verificados con rollback
+- [x] M3: se deja `OR is_admin()` como en el resto de la app (decisión del usuario 2026-12-17); deuda conocida
 - [ ] B2: cerrarActa silencioso y asistentes sin filtro empresa_id en repositorio
 - [ ] Futuro (planes aparte): BFF/cookies HttpOnly, AES-256-GCM adjuntos, exp. JWT 900 s, refactor ≤200 líneas del legado
-- [ ] Validación (build + lint + tests headless)
+- [x] Validación (build + lint pesv + 8 specs headless)
 - [ ] Commit  <!-- marcar [x] con fecha, va en el mismo commit -->
