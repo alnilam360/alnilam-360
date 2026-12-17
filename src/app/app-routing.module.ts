@@ -218,6 +218,9 @@ const routes: Routes = [
         ]
       },
 
+      // PESV
+      { path: 'pesv', canActivate: [PermissionGuard], data: { modulo: 'pesv' }, loadChildren: () => import('./modules/pesv/pesv.module').then(m => m.PesvModule) },
+
       // Presupuesto
       { path: 'presupuesto', canActivate: [PermissionGuard], data: { modulo: 'presupuesto' }, loadChildren: () => import('./modules/presupuesto/presupuesto.module').then(m => m.PresupuestoModule) },
 

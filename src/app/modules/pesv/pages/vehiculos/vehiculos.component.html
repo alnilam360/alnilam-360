@@ -1,0 +1,51 @@
+<div class="space-y-4">
+  <div class="flex items-center justify-between gap-3">
+    <div>
+      <a routerLink="/pesv" class="text-xs text-brand-primary">&larr; PESV</a>
+      <h1 class="text-xl font-bold text-[rgb(var(--color-heading))] m-0">Vehículos</h1>
+    </div>
+    <button type="button" (click)="nuevo()" [disabled]="enVuelo()"
+      class="min-h-[40px] px-4 rounded-lg bg-brand-primary text-white text-xs font-semibold disabled:opacity-50">
+      <i class="pi pi-plus mr-1"></i>Nuevo vehículo
+    </button>
+  </div>
+
+  <div *ngIf="error() as msg" class="px-3 py-2 rounded-lg bg-red-500/20 text-red-400 text-xs">{{ msg }}</div>
+  <div *ngIf="cargando()" class="flex justify-center py-12"><i class="pi pi-spin pi-spinner text-brand-primary text-2xl"></i></div>
+
+  <form *ngIf="editando()" [formGroup]="form" (ngSubmit)="guardar()"
+    class="bg-dark-secondary border border-dark-border rounded-xl p-3 grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs">
+    <input formControlName="placa" placeholder="Placa *" maxlength="10" class="min-h-[40px] px-3 bg-dark-primary/40 border border-dark-border rounded-lg uppercase" />
+    <select formControlName="sede_id" class="min-h-[40px] px-2 bg-dark-primary/40 border border-dark-border rounded-lg">
+      <option value="">Sede *</option>
+      <option *ngFor="let s of sedes()" [value]="s.id">{{ s.nombre }}</option>
+    </select>
+    <input formControlName="tipo" placeholder="Tipo (carro, moto…) *" class="min-h-[40px] px-3 bg-dark-primary/40 border border-dark-border rounded-lg" />
+    <select formControlName="propiedad" class="min-h-[40px] px-2 bg-dark-primary/40 border border-dark-border rounded-lg">
+      <option value="propio">Propio</option><option value="tercero">Tercero</option><option value="leasing">Leasing</option>
+    </select>
+    <label class="text-dark-text">SOAT vence<input type="date" formControlName="soat_vence" class="w-full min-h-[40px] px-3 bg-dark-primary/40 border border-dark-border rounded-lg" /></label>
+    <label class="text-dark-text">Tecnomecánica vence<input type="date" formControlName="tecnomecanica_vence" class="w-full min-h-[40px] px-3 bg-dark-primary/40 border border-dark-border rounded-lg" /></label>
+    <label class="inline-flex items-center gap-2 min-h-[40px] text-dark-text"><input type="checkbox" formControlName="activo" /> Activo</label>
+    <div class="flex gap-2 sm:justify-end">
+      <button type="submit" [disabled]="form.invalid || enVuelo()" class="min-h-[40px] px-4 rounded-lg bg-brand-primary text-white font-semibold disabled:opacity-50">{{ enVuelo() ? 'Guardando…' : 'Guardar' }}</button>
+      <button type="button" (click)="editando.set(null)" class="min-h-[40px] px-3 text-dark-text">Cancelar</button>
+    </div>
+  </form>
+
+  <p *ngIf="!cargando() && !error() && vehiculos().length === 0" class="text-xs text-dark-text">Sin vehículos registrados.</p>
+  <div class="overflow-x-auto" *ngIf="vehiculos().length">
+    <table class="w-full text-xs text-left">
+      <thead class="text-dark-text"><tr><th class="p-2">Placa</th><th class="p-2">Tipo</th><th class="p-2">SOAT</th><th class="p-2">Tecnomecánica</th><th class="p-2"></th></tr></thead>
+      <tbody>
+        <tr *ngFor="let v of vehiculos(); trackBy: trackById" class="border-t border-dark-border">
+          <td class="p-2 font-semibold">{{ v.placa }}</td>
+          <td class="p-2">{{ v.tipo }}</td>
+          <td class="p-2"><span class="px-2 py-0.5 rounded-full" [ngClass]="claseEstado[estado(v.soat_vence)]">{{ v.soat_vence || '—' }}</span></td>
+          <td class="p-2"><span class="px-2 py-0.5 rounded-full" [ngClass]="claseEstado[estado(v.tecnomecanica_vence)]">{{ v.tecnomecanica_vence || '—' }}</span></td>
+          <td class="p-2"><button type="button" (click)="editar(v)" class="min-h-[40px] px-3 text-brand-primary">Editar</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -113,6 +113,18 @@ export const MENU_ITEMS: MenuItem[] = [
     ]
   },
   {
+    id: 'pesv',
+    label: 'PESV',
+    subtitle: 'Seguridad vial (Res. 40595)',
+    icon: 'pi-car',
+    isUtility: true,
+    children: [
+      { id: 'pesv-vehiculos', label: 'Vehículos', icon: 'pi-car', route: '/pesv/vehiculos' },
+      { id: 'pesv-conductores', label: 'Conductores', icon: 'pi-id-card', route: '/pesv/conductores' },
+      { id: 'pesv-actas', label: 'Actas del comité', icon: 'pi-file-edit', route: '/pesv/actas' }
+    ]
+  },
+  {
     id: 'presupuesto',
     label: 'Presupuesto',
     subtitle: 'Presupuesto y Finanzas',

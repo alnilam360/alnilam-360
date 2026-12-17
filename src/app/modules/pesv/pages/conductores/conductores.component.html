@@ -1,0 +1,49 @@
+<div class="space-y-4">
+  <div class="flex items-center justify-between gap-3">
+    <div>
+      <a routerLink="/pesv" class="text-xs text-brand-primary">&larr; PESV</a>
+      <h1 class="text-xl font-bold text-[rgb(var(--color-heading))] m-0">Conductores</h1>
+    </div>
+    <button type="button" (click)="nuevo()" [disabled]="enVuelo()"
+      class="min-h-[40px] px-4 rounded-lg bg-brand-primary text-white text-xs font-semibold disabled:opacity-50">
+      <i class="pi pi-plus mr-1"></i>Nuevo conductor
+    </button>
+  </div>
+
+  <div *ngIf="error() as msg" class="px-3 py-2 rounded-lg bg-red-500/20 text-red-400 text-xs">{{ msg }}</div>
+  <div *ngIf="cargando()" class="flex justify-center py-12"><i class="pi pi-spin pi-spinner text-brand-primary text-2xl"></i></div>
+
+  <form *ngIf="editando()" [formGroup]="form" (ngSubmit)="guardar()"
+    class="bg-dark-secondary border border-dark-border rounded-xl p-3 grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs">
+    <select formControlName="trabajador_id" [attr.disabled]="editando() !== 'nuevo' ? true : null" class="min-h-[40px] px-2 bg-dark-primary/40 border border-dark-border rounded-lg">
+      <option value="">Trabajador *</option>
+      <option *ngFor="let t of trabajadores()" [value]="t.id">{{ t.nombre }} ({{ t.documento }})</option>
+    </select>
+    <select formControlName="sede_id" class="min-h-[40px] px-2 bg-dark-primary/40 border border-dark-border rounded-lg">
+      <option value="">Sede *</option>
+      <option *ngFor="let s of sedes()" [value]="s.id">{{ s.nombre }}</option>
+    </select>
+    <input formControlName="licencia_categoria" placeholder="Categoría licencia (B1, C2…) *" maxlength="5" class="min-h-[40px] px-3 bg-dark-primary/40 border border-dark-border rounded-lg uppercase" />
+    <label class="text-dark-text">Licencia vence<input type="date" formControlName="licencia_vence" class="w-full min-h-[40px] px-3 bg-dark-primary/40 border border-dark-border rounded-lg" /></label>
+    <label class="inline-flex items-center gap-2 min-h-[40px] text-dark-text"><input type="checkbox" formControlName="activo" /> Activo</label>
+    <div class="flex gap-2 sm:col-span-3 sm:justify-end">
+      <button type="submit" [disabled]="form.invalid || enVuelo()" class="min-h-[40px] px-4 rounded-lg bg-brand-primary text-white font-semibold disabled:opacity-50">{{ enVuelo() ? 'Guardando…' : 'Guardar' }}</button>
+      <button type="button" (click)="editando.set(null)" class="min-h-[40px] px-3 text-dark-text">Cancelar</button>
+    </div>
+  </form>
+
+  <p *ngIf="!cargando() && !error() && conductores().length === 0" class="text-xs text-dark-text">Sin conductores registrados.</p>
+  <div class="overflow-x-auto" *ngIf="conductores().length">
+    <table class="w-full text-xs text-left">
+      <thead class="text-dark-text"><tr><th class="p-2">Trabajador</th><th class="p-2">Categoría</th><th class="p-2">Licencia vence</th><th class="p-2"></th></tr></thead>
+      <tbody>
+        <tr *ngFor="let c of conductores(); trackBy: trackById" class="border-t border-dark-border">
+          <td class="p-2 font-semibold">{{ nombres()[c.trabajador_id] || c.trabajador_id }}</td>
+          <td class="p-2">{{ c.licencia_categoria }}</td>
+          <td class="p-2"><span class="px-2 py-0.5 rounded-full" [ngClass]="claseEstado[estado(c.licencia_vence)]">{{ c.licencia_vence || '—' }}</span></td>
+          <td class="p-2"><button type="button" (click)="editar(c)" class="min-h-[40px] px-3 text-brand-primary">Editar</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
