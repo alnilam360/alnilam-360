@@ -63,13 +63,14 @@ export class PesvRepository {
 
   /** La BD rechaza (trigger) cualquier cambio posterior: cerrada es definitiva. */
   async cerrarActa(empresaId: string, id: string): Promise<void> {
-    this.ok(await this.pesv.from('acta').update({ estado: 'cerrada' })
-      .eq('id', id).eq('empresa_id', empresaId).eq('estado', 'borrador'));
+    const filas = this.ok(await this.pesv.from('acta').update({ estado: 'cerrada' })
+      .eq('id', id).eq('empresa_id', empresaId).eq('estado', 'borrador').select('id'));
+    if (!filas?.length) throw new Error('No se pudo cerrar el acta: ya está cerrada o no tiene acceso');
   }
 
-  async listarAsistentes(actaId: string): Promise<ActaAsistente[]> {
+  async listarAsistentes(empresaId: string, actaId: string): Promise<ActaAsistente[]> {
     return this.ok(await this.pesv.from('acta_asistente').select(COLS_ASISTENTE)
-      .eq('acta_id', actaId).order('created_at').limit(LIMITE)) ?? [];
+      .eq('acta_id', actaId).eq('empresa_id', empresaId).order('created_at').limit(LIMITE)) ?? [];
   }
 
   async agregarAsistente(acta: Acta, a: AsistenteInput): Promise<void> {
@@ -77,8 +78,8 @@ export class PesvRepository {
       .insert({ ...a, acta_id: acta.id, empresa_id: acta.empresa_id, sede_id: acta.sede_id }));
   }
 
-  async quitarAsistente(id: string): Promise<void> {
-    this.ok(await this.pesv.from('acta_asistente').delete().eq('id', id));
+  async quitarAsistente(empresaId: string, id: string): Promise<void> {
+    this.ok(await this.pesv.from('acta_asistente').delete().eq('id', id).eq('empresa_id', empresaId));
   }
 
   async listarSedes(empresaId: string): Promise<SedeLite[]> {

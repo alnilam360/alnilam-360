@@ -1,5 +1,6 @@
 import { Acta, EstadoVencimiento } from './pesv.model';
 
+// Mismo umbral (30) que AlertaVencimientoService; no se reusa el servicio porque el dominio es puro, sin DI.
 export const DIAS_POR_VENCER = 30;
 const MS_DIA = 86_400_000;
 

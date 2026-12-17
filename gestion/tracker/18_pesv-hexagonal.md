@@ -14,7 +14,7 @@
 - [x] Verificador: aprobado con observaciones
 - [x] Migración 03 (M1, M2) aplicada 2026-12-17 + 04 corrige bug de 03 (NEW.trabajador_id en vehiculo/acta); 6 vectores verificados con rollback
 - [x] M3: se deja `OR is_admin()` como en el resto de la app (decisión del usuario 2026-12-17); deuda conocida
-- [ ] B2: cerrarActa silencioso y asistentes sin filtro empresa_id en repositorio
+- [x] B2 (cerrarActa con error, asistentes filtrados por empresa) y B3 (umbral 30 d coincide con AlertaVencimientoService) resueltos; 10 specs OK
 - [ ] Futuro (planes aparte): BFF/cookies HttpOnly, AES-256-GCM adjuntos, exp. JWT 900 s, refactor ≤200 líneas del legado
 - [x] Validación (build + lint pesv + 8 specs headless)
-- [ ] Commit  <!-- marcar [x] con fecha, va en el mismo commit -->
+- [x] Commit (2026-12-17)

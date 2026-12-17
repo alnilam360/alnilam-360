@@ -45,7 +45,9 @@ export class PesvFacade {
     await this.repo.cerrarActa(await this.empresa(), acta.id);
   }
 
-  asistentes(actaId: string): Promise<ActaAsistente[]> { return this.repo.listarAsistentes(actaId); }
+  async asistentes(actaId: string): Promise<ActaAsistente[]> {
+    return this.repo.listarAsistentes(await this.empresa(), actaId);
+  }
 
   async agregarAsistente(acta: Acta, a: AsistenteInput): Promise<void> {
     if (!actaEditable(acta)) throw new Error('El acta está cerrada y no se puede editar');
@@ -54,7 +56,7 @@ export class PesvFacade {
 
   async quitarAsistente(acta: Acta, id: string): Promise<void> {
     if (!actaEditable(acta)) throw new Error('El acta está cerrada y no se puede editar');
-    await this.repo.quitarAsistente(id);
+    await this.repo.quitarAsistente(await this.empresa(), id);
   }
 
   async sedes(): Promise<SedeLite[]> { return this.repo.listarSedes(await this.empresa()); }
